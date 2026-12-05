@@ -100,6 +100,9 @@ ROOT_DOMAIN, so it is read from that one global rather than a second key that co
 # MQTT Over WebSocket
 - name: NUXT_PUBLIC_MQTT_WS_URL
   value: {{ .Values.environments.nuxt.public.mqttWsUrl | default "ws://emqx.wenex.org/mqtt" | quote }}
+# LiveKit
+- name: NUXT_PUBLIC_LIVEKIT_URL
+  value: {{ .Values.environments.nuxt.public.livekitUrl | default "wss://livekit.behnoo.net" | quote }}
 # *****************************
 # Logging Services
 # *****************************

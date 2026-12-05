@@ -49,6 +49,8 @@ environments:
       fileOwnerId: ""
       # MQTT Over WebSocket
       mqttWsUrl: "wss://emqx.wenex.org/mqtt"
+      # LiveKit
+      livekitUrl: "wss://livekit.behnoo.net"
       # *****************************
       # Logging Services
       # *****************************

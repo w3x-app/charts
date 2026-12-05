@@ -629,6 +629,38 @@ entries:
   phc:
   - apiVersion: v2
     appVersion: 1.1.0
+    created: "2026-12-05T14:46:23.102765464+03:30"
+    dependencies:
+    - condition: services.enabled
+      name: services
+      repository: file://charts/services
+      version: 1.1.3
+    - condition: workers.enabled
+      name: workers
+      repository: file://charts/workers
+      version: 1.1.3
+    - condition: assets.enabled
+      name: assets
+      repository: file://charts/assets
+      version: 1.1.1
+    - condition: frontend.enabled
+      name: frontend
+      repository: file://charts/frontend
+      version: 1.1.4
+    - condition: landing.enabled
+      name: landing
+      repository: file://charts/landing
+      version: 1.0.4
+    description: A Helm chart for Kubernetes
+    digest: 117f0268fcc1b7d559745698ead1273a1397726163b15fa7622096c3eafffaae
+    icon: https://avatars.githubusercontent.com/u/207422183?s=200&v=4
+    name: phc
+    type: application
+    urls:
+    - https://w3x-app.github.io/charts/phc-1.1.23.tgz
+    version: 1.1.23
+  - apiVersion: v2
+    appVersion: 1.1.0
     created: "2026-11-25T09:28:40.70033126+01:00"
     dependencies:
     - condition: services.enabled
@@ -1424,4 +1456,4 @@ entries:
     urls:
     - https://w3x-app.github.io/charts/rsch-1.1.0.tgz
     version: 1.1.0
-generated: "2026-11-25T09:28:40.696838741+01:00"
+generated: "2026-12-05T14:46:23.099220037+03:30"
