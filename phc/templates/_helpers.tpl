@@ -176,6 +176,14 @@ Create the environments variable
   value: {{ .Values.global.environments.timeout | default "90000" | quote }}
 - name: GRAPHQL_MUTATION_SUPPORT
   value: {{ .Values.global.environments.graphqlMutationSupport | quote }}
+{{- with .Values.global.environments.livekit }}
+- name: LIVEKIT_URL
+  value: {{ .url | quote }}
+- name: LIVEKIT_API_KEY
+  value: {{ .apiKey | quote }}
+- name: LIVEKIT_API_SECRET
+  value: {{ .apiSecret | quote }}
+{{- end }}
 # **********************
 # Internationalization
 # **********************

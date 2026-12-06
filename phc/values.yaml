@@ -69,6 +69,10 @@ global:
     nodeEnv: "develop"
     # GraphQl mutation support
     graphqlMutationSupport: false
+    livekit:
+      url: ""
+      apiKey: ""
+      apiSecret: ""
     # **********************
     # Internationalization
     # **********************
