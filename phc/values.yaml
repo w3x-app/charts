@@ -60,6 +60,11 @@ global:
     behdashtSso:
       # Secret in the release namespace with BEHDASHT_SSO_CLIENT_SECRET and/or BEHDASHT_SSO_LEGAL_CLIENT_SECRET.
       existingSecret: ""
+    rag:
+      # Name of a Secret (same namespace as the release) holding the PostgreSQL password of rag.user
+      # under the key `password`. Becomes RAG_POSTGRES_PASSWORD in the services pod.
+      # Empty, or a missing Secret: the password is empty and the pod still starts.
+      existingSecret: ""
   # **********************
   # Environment Variables
   # **********************
@@ -73,6 +78,21 @@ global:
       url: ""
       apiKey: ""
       apiSecret: ""
+    # In-app AI chatbot: search a document library before answering ("RAG").
+    # The documents are stored in a PostgreSQL database that has the pgvector extension, created and
+    # migrated separately (phc-backend: docker/rag/migrations). Only the services pod reads these values.
+    # host empty (the default): none of these variables are set and the chatbot answers without documents.
+    rag:
+      host: ""                  # RAG_POSTGRES_HOST: PostgreSQL address, e.g. <cluster>-rw.<namespace>.svc
+      port: "5432"              # RAG_POSTGRES_PORT
+      db: "rag"                 # RAG_POSTGRES_DB: database name
+      user: "rag"               # RAG_POSTGRES_USER: login role; its password comes from secrets.rag.existingSecret
+      ssl: false                # RAG_POSTGRES_SSL: true to connect over TLS (certificate must be valid)
+      kbEnabled: false          # AI_KB_ENABLED: true = the chatbot searches the documents on every question
+      kbIncludeInactive: false  # AI_KB_INCLUDE_INACTIVE: true = also use documents not yet approved by a doctor
+                                #   (test environments only; keep false in production)
+      kbTopK: "4"               # AI_KB_TOP_K: how many document passages go to the model per question
+                                #   (more = better coverage but slower, costlier answers)
     # **********************
     # Internationalization
     # **********************

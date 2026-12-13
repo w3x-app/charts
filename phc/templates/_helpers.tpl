@@ -128,6 +128,42 @@ Firebase Cloud Messaging service account for the services deployment.
 {{- end }}
 
 {{/*
+Database of the AI chatbot's document library (PostgreSQL + pgvector), services deployment only.
+Values: global.environments.rag and global.secrets.rag (see values.yaml). Renders nothing while rag.host is empty.
+*/}}
+{{- define "phc.rag.environments" -}}
+{{- $rag := .Values.global.environments.rag | default dict }}
+{{- if $rag.host }}
+- name: RAG_POSTGRES_HOST
+  value: {{ $rag.host | quote }}
+- name: RAG_POSTGRES_PORT
+  value: {{ $rag.port | default "5432" | quote }}
+- name: RAG_POSTGRES_DB
+  value: {{ $rag.db | default "rag" | quote }}
+- name: RAG_POSTGRES_USER
+  value: {{ $rag.user | default "rag" | quote }}
+- name: RAG_POSTGRES_SSL
+  value: {{ $rag.ssl | default false | quote }}
+- name: RAG_POSTGRES_PASSWORD
+  {{- with (.Values.global.secrets.rag | default dict).existingSecret }}
+  valueFrom:
+    secretKeyRef:
+      name: {{ . | quote }}
+      key: password
+      optional: true
+  {{- else }}
+  value: ""
+  {{- end }}
+- name: AI_KB_ENABLED
+  value: {{ $rag.kbEnabled | default false | quote }}
+- name: AI_KB_INCLUDE_INACTIVE
+  value: {{ $rag.kbIncludeInactive | default false | quote }}
+- name: AI_KB_TOP_K
+  value: {{ $rag.kbTopK | default "4" | quote }}
+{{- end }}
+{{- end }}
+
+{{/*
 Behdasht SSO configuration for the services deployment.
 */}}
 {{- define "phc.behdashtSso.environments" -}}
